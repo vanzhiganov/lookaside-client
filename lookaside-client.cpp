@@ -78,7 +78,7 @@ int main(int argc, char* argv[]) {
     ini::IniFile ini;
     try {
         // TODO: get virtual environment LOOKASIDE_CONFIG or set ~/.config/lookaside/config.ini
-        ini.load("lookaside.ini");
+        ini.load("~/.config/lookaside/lookaside.ini");
     } catch (const std::exception& e) {
         std::cerr << "Failed to load ini file: " << e.what() << std::endl;
         return 1;
