@@ -76,10 +76,10 @@ int main(int argc, char* argv[]) {
 
 
     const char* home_dir_cstr = std::getenv("HOME");
-    std::string config_file = ".config/lookaside/lookaside.ini";
+    std::string home_config_file = ".config/lookaside/lookaside.ini";
 
     std::filesystem::path home_directory_path = home_dir_cstr;
-    std::filesystem::path file_path = home_directory_path / config_file;
+    std::filesystem::path file_path = home_directory_path / home_config_file;
 
     std::cout << file_path << std::endl;
     // std::string config_file = file_path;
@@ -89,7 +89,7 @@ int main(int argc, char* argv[]) {
         std::cout << "Config file does not exist." << std::endl;
         return 1;
     }
-
+    std::string config_file = file_path.u8string(); 
 
     // Чтение INI-файла
     ini::IniFile ini;
@@ -123,6 +123,7 @@ int main(int argc, char* argv[]) {
         std::cerr << "No endpoint found for section: " << section << std::endl;
         return 1;
     }
+    std::cout << endpoint << std::endl;
 
     // Проверка существования файла
     if (!std::filesystem::exists(filename)) {
