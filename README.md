@@ -1,6 +1,10 @@
 # lookaside client
 
-for ini-file support used the `inifile-cpp` - https://github.com/Rookfighter/inifile-cpp
+Dependencies
+
+- `inifile-cpp` - https://github.com/Rookfighter/inifile-cpp
+- `openssl` - 
+- `curl`
 
 ## build 
 
@@ -22,6 +26,9 @@ default = first
 [first]
 endpoint = http://fs.acme.com/repo/pkgs/upload.cgi
 hash = sha512
+authtype = password
+user = ...
+password = ...
 
 [second]
 endpoint = http://sources.domain.com/repo/pkgs/upload.cgi

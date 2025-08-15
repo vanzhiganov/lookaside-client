@@ -74,11 +74,28 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
+
+    const char* home_dir_cstr = std::getenv("HOME");
+    std::string home_config_file = ".config/lookaside/lookaside.ini";
+
+    std::filesystem::path home_directory_path = home_dir_cstr;
+    std::filesystem::path file_path = home_directory_path / home_config_file;
+
+    std::cout << file_path << std::endl;
+    // std::string config_file = file_path;
+    if (std::filesystem::exists(file_path)) {
+        std::cout << "File exists!" << std::endl;
+    } else {
+        std::cout << "Config file does not exist." << std::endl;
+        return 1;
+    }
+    std::string config_file = file_path.u8string(); 
+
     // Чтение INI-файла
     ini::IniFile ini;
     try {
         // TODO: get virtual environment LOOKASIDE_CONFIG or set ~/.config/lookaside/config.ini
-        ini.load("lookaside.ini");
+        ini.load(config_file);
     } catch (const std::exception& e) {
         std::cerr << "Failed to load ini file: " << e.what() << std::endl;
         return 1;
@@ -106,6 +123,7 @@ int main(int argc, char* argv[]) {
         std::cerr << "No endpoint found for section: " << section << std::endl;
         return 1;
     }
+    std::cout << endpoint << std::endl;
 
     // Проверка существования файла
     if (!std::filesystem::exists(filename)) {
