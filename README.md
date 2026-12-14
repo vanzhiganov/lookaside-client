@@ -16,7 +16,7 @@ make build
 
 ```shell
 mkdir ~/.config/lookaside/
-vi ~/.config/lookaside/config.ini
+vi ~/.config/lookaside/lookaside.ini
 ```
 
 ```ini
