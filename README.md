@@ -4,7 +4,7 @@ Dependencies
 
 - `inifile-cpp` - https://github.com/Rookfighter/inifile-cpp
 - `openssl` - 
-- `curl`
+- `libcurl-devel`
 
 ## build 
 
